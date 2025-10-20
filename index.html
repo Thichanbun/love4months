@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💖 Kỷ niệm 4 tháng yêu nhau 💖</title>
+<style>
+  body {
+    margin: 0;
+    font-family: "Comic Sans MS", cursive;
+    background: linear-gradient(135deg, #ffb6c1, #ffd6e0, #ff9de6);
+    text-align: center;
+    color: #fff;
+    overflow-x: hidden;
+  }
+
+  h1 { margin-top: 40px; font-size: 2.4em; animation: fadeIn 1.8s ease-in; }
+  p { font-size: 1.3em; margin: 5px 0; animation: fadeInUp 2.5s ease-in; }
+  .date { color: #ffe0eb; font-weight: bold; }
+
+  .image-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    margin-top: 35px;
+    flex-wrap: wrap;
+  }
+  .image-container img {
+    width: 280px; height: 280px; object-fit: cover;
+    border-radius: 20px; box-shadow: 0 0 25px rgba(255,255,255,0.7);
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+  }
+  .image-container img:hover {
+    transform: scale(1.07);
+    box-shadow: 0 0 35px rgba(255,255,255,0.9);
+  }
+
+  button {
+    background-color: #ff66a3;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    padding: 10px 25px;
+    font-size: 1.1em;
+    cursor: pointer;
+    margin-top: 25px;
+    transition: transform 0.3s ease;
+  }
+  button:hover { transform: scale(1.1); }
+
+  @keyframes fadeIn { from {opacity: 0;} to {opacity: 1;} }
+  @keyframes fadeInUp { from {opacity: 0; transform: translateY(30px);} to {opacity: 1; transform: translateY(0);} }
+
+  .heart {
+    position: absolute;
+    color: #ffdde1;
+    animation: float 6s infinite ease-in-out;
+  }
+  @keyframes float {
+    0% {transform: translateY(0);}
+    50% {transform: translateY(-30px);}
+    100% {transform: translateY(0);}
+  }
+</style>
+</head>
+<body>
+  <h1>💞 Kỷ niệm 4 tháng yêu nhau 💞</h1>
+  <p class="date">20/6 - 20/10 💕</p>
+  <p>💖 Cảm ơn em đã đến bên anh 💖</p>
+  <p>💘 Mãi bên nhau nhé 💘</p>
+  <p>😽 Anh yêu Meo nhiều lắm 😽</p>
+
+  <div class="image-container">
+    <img src="meo.png" alt="Cặp mèo đáng yêu">
+    <img src="couple.png" alt="Hai đứa dễ thương">
+  </div>
+
+  <audio id="music" loop>
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+
+  <button onclick="playMusic()">💖 Bấm để nghe nhạc 💖</button>
+
+  <script>
+    function playMusic() {
+      document.getElementById("music").play();
+    }
+
+    // Tim bay ngẫu nhiên
+    for (let i = 0; i < 30; i++) {
+      let heart = document.createElement("div");
+      heart.innerHTML = "❤";
+      heart.className = "heart";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.top = Math.random() * 100 + "vh";
+      heart.style.fontSize = Math.random() * 20 + 15 + "px";
+      heart.style.animationDelay = Math.random() * 5 + "s";
+      document.body.appendChild(heart);
+    }
+  </script>
+</body>
+</html>
+
